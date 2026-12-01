@@ -7,6 +7,7 @@
 const YOUTUBE_EMBED_BASE = "https://www.youtube-nocookie.com/embed/";
 const YOUTUBE_THUMBNAIL_BASE = "https://i.ytimg.com/vi/";
 const YOUTUBE_THUMBNAIL_FILE = "hqdefault.jpg";	// どの動画にも必ずある大きさ。maxresdefault は HD の動画にしか無い
+const LIGHTBOX_MAX_SCALE = 2;	// 小さい画像を元の大きさの何倍まで広げるか。広げすぎるとぼやける
 const PRODUCTION_SOLO = "個人制作";
 
 function productionBadge(production) {
@@ -84,19 +85,39 @@ function createMetrics(rows) {
 
 function createHighlight(highlight) {
   return el("article", { class: "highlight" }, [
-    el("div", { class: "highlight__text" }, [
-      el("h4", { text: highlight.heading }),
-      el("p", { text: highlight.body }),
-      highlight.list ? el("ul", { class: "highlight__list" }, highlight.list.map((item) => el("li", { text: item }))) : null,
-      highlight.metrics ? createMetrics(highlight.metrics) : null,
-    ]),
-    highlight.image ? el("img", { class: "highlight__image", src: highlight.image.src, alt: highlight.image.alt, loading: "lazy" }) : null,
+    el("h4", { text: highlight.heading }),
+    el("p", { text: highlight.body }),
+    highlight.list ? el("ul", { class: "highlight__list" }, highlight.list.map((item) => el("li", { text: item }))) : null,
+    highlight.metrics ? createMetrics(highlight.metrics) : null,
   ]);
+}
+
+/* ---------- スクリーンショットの拡大表示 ---------- */
+
+const lightboxImage = el("img", { class: "lightbox__image", alt: "" });
+const lightbox = el("dialog", { class: "lightbox", "aria-label": "画像の拡大表示" }, [
+  el("button", { class: "lightbox__close", type: "button", "aria-label": "閉じる", text: "×" }),
+  lightboxImage,
+]);
+lightbox.addEventListener("click", () => lightbox.close());	// 閉じるボタン・画像・余白のどこを押しても閉じる
+
+function openLightbox(thumbnail) {
+  lightboxImage.src = thumbnail.src;
+  lightboxImage.alt = thumbnail.alt;
+  lightboxImage.style.maxWidth = `${thumbnail.naturalWidth * LIGHTBOX_MAX_SCALE}px`;
+  lightbox.showModal();
+}
+
+function createGalleryItem(image) {
+  const thumbnail = el("img", { class: image.whole ? "gallery__whole" : "", src: image.src, alt: image.alt, loading: "lazy" });
+  const button = el("button", { class: "gallery__item", type: "button", "aria-label": `${image.alt}（拡大する）` }, [thumbnail]);
+  button.addEventListener("click", () => openLightbox(thumbnail));
+  return button;
 }
 
 function createGallery(images) {
   if (images.length === 0) return null;
-  return el("div", { class: "gallery" }, images.map((image) => el("img", { src: image.src, alt: image.alt, loading: "lazy" })));
+  return el("div", { class: "gallery" }, images.map(createGalleryItem));
 }
 
 /* ---------- 作品1つぶんのセクション ---------- */
@@ -142,6 +163,7 @@ function render() {
   renderProfile(PROFILE);
   document.getElementById("work-index").append(...WORKS.map(createIndexCard));
   document.getElementById("work-list").append(...WORKS.map(createWorkSection));
+  document.body.append(lightbox);
 }
 
 render();

@@ -18,7 +18,7 @@ const PROFILE = {
  * youtubeId : 限定公開動画の ID（https://youtu.be/XXXXXXXXXXX の XXXXXXXXXXX 部分）。
  *             空文字の作品は、動画の枠を出さずに表紙だけを表示する
  * githubUrl : 空文字のあいだは「コード公開準備中」と表示する。
- * highlights の image : 説明に添える画像。無い項目は書かなくてよい
+ * gallery の whole : true の画像は、端を切らずに全体を見せる（コードや表の画像用）
  */
 const WORKS = [
   {
@@ -43,7 +43,6 @@ const WORKS = [
       {
         heading: "コンポーネント指向",
         body: "機能を安全に付け外しでき、構造や依存関係が分かりやすいように、コンポーネント指向を採用しました。",
-        image: { src: "img/lastdrop-component.webp", alt: "プレイヤーにコンポーネントを1つずつ付けて組み立てる C++ のコード" },
       },
       {
         heading: "グラフィック",
@@ -66,6 +65,7 @@ const WORKS = [
     gallery: [
       { src: "img/lastdrop-play.webp", alt: "LAST DROP のプレイ画面。夜の路地で銃を構えている" },
       { src: "img/lastdrop-fog.webp", alt: "LAST DROP の霧の町並みと街灯" },
+      { src: "img/lastdrop-component.webp", alt: "プレイヤーにコンポーネントを1つずつ付けて組み立てる C++ のコード", whole: true },
     ],
   },
   {
@@ -129,11 +129,12 @@ const WORKS = [
           "プレイヤーと敵は、前のフレームから変わったときだけ送る",
           "受け取った側は補間して、ほかのプレイヤーが滑らかに動いて見えるようにする",
         ],
-        image: { src: "img/flipdash-packet.webp", alt: "サーバーとやり取りするパケットの種類を並べた C++ の列挙型 PacketType" },
       },
     ],
     note: "GitHub の Releases から遊べますが、セキュリティ上の理由でマルチプレイは無効にしています。",
-    gallery: [],
+    gallery: [
+      { src: "img/flipdash-packet.webp", alt: "サーバーとやり取りするパケットの種類を並べた C++ の列挙型 PacketType", whole: true },
+    ],
   },
   {
     id: "bleakcage",
@@ -161,11 +162,11 @@ const WORKS = [
       {
         heading: "ゲームデータ調整ツール",
         body: "カードのマスターデータを CSV でまとめて管理し、Unity エディタに置くだけで ScriptableObject アセットの作成・更新・フォルダ整理を自動で行うエディタ拡張です。チームが Excel でデータを書いていたので、エンジニア以外のメンバーも値を調整・確認できるように作りました。",
-        image: { src: "img/bleakcage-carddata.webp", alt: "カードの名前・属性・攻撃回数・命中率などを並べたマスターデータの表" },
       },
     ],
     gallery: [
       { src: "img/bleakcage-battle.webp", alt: "BleakCage の戦闘画面" },
+      { src: "img/bleakcage-carddata.webp", alt: "カードの名前・属性・攻撃回数・命中率などを並べたマスターデータの表", whole: true },
     ],
   },
 ];
