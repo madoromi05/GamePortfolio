@@ -18,6 +18,7 @@ const PROFILE = {
  * youtubeId : 限定公開動画の ID（https://youtu.be/XXXXXXXXXXX の XXXXXXXXXXX 部分）。
  *             空文字の作品は、動画の枠を出さずに表紙だけを表示する
  * githubUrl : 空文字のあいだは「コード公開準備中」と表示する。
+ * detailUrl : 作品の詳細ページ。無い作品は書かなくてよい
  * gallery の whole : true の画像は、端を切らずに全体を見せる（コードや表の画像用）
  */
 const WORKS = [
@@ -29,6 +30,7 @@ const WORKS = [
     summary: "銃の質感、撃ったときの手応え、そしてプログラムの解決速度にこだわって作りました。描画エンジンは DirectX11 で自作しています。",
     youtubeId: "IBb1jICvCXg",
     githubUrl: "https://github.com/madoromi05/LastDrop",
+    detailUrl: "lastdrop.html",
     cover: "img/lastdrop-cover.webp",
     meta: [
       ["担当", "すべて（個人制作）"],
