@@ -16,8 +16,9 @@ const PROFILE = {
 
 /*
  * youtubeId : 限定公開動画の ID（https://youtu.be/XXXXXXXXXXX の XXXXXXXXXXX 部分）。
- *             空文字のあいだは「動画準備中」と表示する。
+ *             空文字の作品は、動画の枠を出さずに表紙だけを表示する
  * githubUrl : 空文字のあいだは「コード公開準備中」と表示する。
+ * highlights の image : 説明に添える画像。無い項目は書かなくてよい
  */
 const WORKS = [
   {
@@ -26,7 +27,7 @@ const WORKS = [
     genre: "3D FPS シューティングゲーム",
     production: "個人制作",
     summary: "銃の質感、撃ったときの手応え、そしてプログラムの解決速度にこだわって作りました。描画エンジンは DirectX11 で自作しています。",
-    youtubeId: "",
+    youtubeId: "IBb1jICvCXg",
     githubUrl: "https://github.com/madoromi05/LastDrop",
     cover: "img/lastdrop-cover.webp",
     meta: [
@@ -41,7 +42,8 @@ const WORKS = [
     highlights: [
       {
         heading: "コンポーネント指向",
-        body: "機能を安全に付け外しでき、構造や依存関係が分かりやすいように、コンポーネント指向を採用しました。プレイヤーは移動・体力・持ち物・当たり判定など15個のコンポーネントを組み合わせて作っています。",
+        body: "機能を安全に付け外しでき、構造や依存関係が分かりやすいように、コンポーネント指向を採用しました。",
+        image: { src: "img/lastdrop-component.webp", alt: "プレイヤーにコンポーネントを1つずつ付けて組み立てる C++ のコード" },
       },
       {
         heading: "グラフィック",
@@ -86,7 +88,7 @@ const WORKS = [
     highlights: [
       {
         heading: "自動マップ生成",
-        body: "遊ぶたびに違うレイアウトになるマップ生成システムを設計・実装しました。2D のグリッドを作ってから 3D オブジェクトを置く、4つのフェーズのパイプラインで構成しています。Prim 法と A* を組み合わせて、複雑な迷路になるようにしています。",
+        body: "遊ぶたびに違うレイアウトになるマップ生成システムを設計・実装しました。2D のグリッドを作ってから 3D オブジェクトを置きます。Prim 法と A* を組み合わせて、複雑な迷路になるようにしています。",
       },
       {
         heading: "シェーダー",
@@ -106,7 +108,7 @@ const WORKS = [
     genre: "マルチプレイ 2D アクションゲーム（1〜4人）",
     production: "個人制作",
     summary: "初めて C++（DXライブラリ）で作った作品です。マルチプレイを自分で作ってみたいと考え、C#（.NET）で UDP サーバーを作り、リアルタイムで同期して遊べる仕組みを作りました。",
-    youtubeId: "",
+    youtubeId: "TJyoTQmTmrM",
     githubUrl: "https://github.com/madoromi05/2026_Dxlib_FlipDash",
     cover: "img/flipdash-cover.webp",
     meta: [
@@ -127,6 +129,7 @@ const WORKS = [
           "プレイヤーと敵は、前のフレームから変わったときだけ送る",
           "受け取った側は補間して、ほかのプレイヤーが滑らかに動いて見えるようにする",
         ],
+        image: { src: "img/flipdash-packet.webp", alt: "サーバーとやり取りするパケットの種類を並べた C++ の列挙型 PacketType" },
       },
     ],
     note: "GitHub の Releases から遊べますが、セキュリティ上の理由でマルチプレイは無効にしています。",
@@ -153,11 +156,12 @@ const WORKS = [
     highlights: [
       {
         heading: "コマンドパターン",
-        body: "呼び出す側と実行する側を分けたことで、デバッグしやすくなり、カード効果を試しながら開発できました。オープン・クローズドの原則を意識し、カード効果の種類ごとにクラスを分けています。新しい効果は ICommand を実装したクラスを追加するだけで済み、既存のコマンドを変更する必要がありません。",
+        body: "呼び出す側と実行する側を分けたことで、デバッグしやすくなり、カード効果を試しながら開発できました。新しい効果は ICommand を実装したクラスを追加するだけで済み、既存のコマンドを変更する必要がありません。",
       },
       {
         heading: "ゲームデータ調整ツール",
         body: "カードのマスターデータを CSV でまとめて管理し、Unity エディタに置くだけで ScriptableObject アセットの作成・更新・フォルダ整理を自動で行うエディタ拡張です。チームが Excel でデータを書いていたので、エンジニア以外のメンバーも値を調整・確認できるように作りました。",
+        image: { src: "img/bleakcage-carddata.webp", alt: "カードの名前・属性・攻撃回数・命中率などを並べたマスターデータの表" },
       },
     ],
     gallery: [

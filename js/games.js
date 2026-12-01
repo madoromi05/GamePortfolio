@@ -17,11 +17,9 @@ function productionBadge(production) {
 /* ---------- 表紙 ---------- */
 
 function createCover(work) {
-  const frame = el("div", { class: "cover" }, [
+  return el("div", { class: "cover" }, [
     el("img", { src: work.cover, alt: `${work.title} のスクリーンショット`, loading: "lazy" }),
   ]);
-  if (!work.youtubeId) frame.append(el("span", { class: "cover__pending", text: "プレイ動画 準備中" }));
-  return frame;
 }
 
 /* ---------- 動画（クリックされるまで YouTube を読み込まない） ---------- */
@@ -86,10 +84,13 @@ function createMetrics(rows) {
 
 function createHighlight(highlight) {
   return el("article", { class: "highlight" }, [
-    el("h4", { text: highlight.heading }),
-    el("p", { text: highlight.body }),
-    highlight.list ? el("ul", { class: "highlight__list" }, highlight.list.map((item) => el("li", { text: item }))) : null,
-    highlight.metrics ? createMetrics(highlight.metrics) : null,
+    el("div", { class: "highlight__text" }, [
+      el("h4", { text: highlight.heading }),
+      el("p", { text: highlight.body }),
+      highlight.list ? el("ul", { class: "highlight__list" }, highlight.list.map((item) => el("li", { text: item }))) : null,
+      highlight.metrics ? createMetrics(highlight.metrics) : null,
+    ]),
+    highlight.image ? el("img", { class: "highlight__image", src: highlight.image.src, alt: highlight.image.alt, loading: "lazy" }) : null,
   ]);
 }
 
