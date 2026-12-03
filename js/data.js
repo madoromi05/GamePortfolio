@@ -78,6 +78,7 @@ const WORKS = [
     summary: "A* を使ったランダムマップ生成の仕組みと、それを目で確かめるための可視化コードを作りました。光と音の表現にもこだわっています。",
     youtubeId: "okQ6hXWPYLM",
     githubUrl: "https://github.com/madoromi05/2026_HorrorGame_BereavedPhoto",
+    detailUrl: "bereaved.html",
     cover: "img/bereaved-cover.webp",
     meta: [
       ["担当", "プログラミング全般"],
@@ -169,6 +170,7 @@ const WORKS = [
     gallery: [
       { src: "img/bleakcage-battle.webp", alt: "BleakCage の戦闘画面" },
       { src: "img/bleakcage-carddata.webp", alt: "カードの名前・属性・攻撃回数・命中率などを並べたマスターデータの表", whole: true },
+      { src: "img/bleakcage-command.webp", alt: "攻撃が当たるたびにダメージ計算・HP の減算・状態異常の付与を行う AttackCommand の C# のコード", whole: true },
     ],
   },
 ];
