@@ -77,7 +77,7 @@ const WORKS = [
     production: "チーム制作",
     summary: "A* を使ったランダムマップ生成の仕組みと、それを目で確かめるための可視化コードを作りました。光と音の表現にもこだわっています。",
     youtubeId: "okQ6hXWPYLM",
-    githubUrl: "https://github.com/madoromi05/2026_HorrorGame_BereavedPhoto",
+    githubUrl: "https://github.com/madoromi05/BereavedPhoto",
     detailUrl: "bereaved.html",
     cover: "img/bereaved-cover.webp",
     meta: [
