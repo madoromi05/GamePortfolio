@@ -9,12 +9,41 @@
   --color-line: #2a2a31;
   --color-text: #e9e6df;
   --color-text-sub: #9d9a93;
-  --color-accent: #e8b45a;      /* 街灯の明かりの色 */
-  --color-solo: #7350b8;        /* 個人制作の印 */
-  --color-team: #c0504d;        /* チーム制作の印 */
-  --color-item: #b49be6;        /* 一覧ページの項目の見出し */
-  --color-detail-item: #8fb98a; /* 詳細ページの項目の見出し */
-  --color-hero-shade: rgb(255 255 255 / 0.035);	/* ホームの見出しの帯に重ねる斜めの面 */
+  --color-accent: #e8b45a;	/* 街灯の明かりの色。サイトで色を持つのはこれだけで、目を向けてほしい所（今の場所・行き先・大事な数字）にだけ使う */
+
+  /* 夜道と街灯。灯りの色はすべて --color-accent から作り、ほかの色を足さない */
+  --color-surface-dim: #101013;	/* 灯りの点いていない区切りの面 */
+  --color-surface-lit: #18181d;	/* 灯りの点いた区切りの面 */
+  --color-text-dim: #b8b4ac;	/* 灯りの点いていない区切りの文字。暗くしても楽に読める明るさは残す */
+  --color-rail: #34343c;	/* 灯りがまだ通っていない道の線と点 */
+  --color-lamp-edge: color-mix(in srgb, var(--color-accent) 45%, transparent);	/* 灯りの点いた区切りの枠 */
+  --color-lamp-halo: color-mix(in srgb, var(--color-accent) 18%, transparent);	/* 点いた街灯の点のまわりの輪 */
+  --color-lamp-pool: color-mix(in srgb, var(--color-accent) 16%, transparent);	/* 見出しの街灯が地面に落とす灯り */
+  --route-gutter: 56px;	/* 区切りの左に空ける、道の線を通す溝の幅 */
+  --route-x: 20px;	/* 溝の左端から道の線の真ん中まで */
+  --route-gap: var(--space-m);	/* 区切りどうしの間。道の線の長さもこれで決まる */
+  --rail-width: 2px;
+  --stop-size: 12px;	/* 街灯の点の直径 */
+  --map-stop-size: 8px;	/* 目次の道に置く点の直径。文字に合わせて小さくする */
+  --stop-offset: 40px;	/* 区切りの上の辺から点の真ん中まで。見出しの 1 行目の真ん中に合わせる */
+  --lamp-strength: 12%;	/* 点いた区切りに落ちる灯りの濃さ */
+  --lamp-reach: 70%;	/* 点いた区切りに落ちる灯りの届く所 */
+  --lamp-pool: 260px;	/* 見出しの街灯の灯りの半径 */
+  --lamp-halo: 4px;
+  --lamp-blur: 14px;
+  --media-dim: 0.55;	/* 灯りの点いていない区切りの絵と動画の明るさと鮮やかさ */
+  --chart-dim: 0.7;	/* 灯りの点いていない区切りのグラフの明るさ */
+  --route-travel: 320ms;	/* 灯りが次の点まで線を進む時間 */
+  --route-arrive: 200ms;	/* 線が進み始めてから、行き先の区切りが明るくなるまで */
+  --lamp-on: 900ms;	/* 開いたときに見出しの街灯が点ききるまで */
+  --layer-duration: 280ms;	/* 階層を移るとき、本文が離れる時間と出てくる時間 */
+  --layer-depth: 1200px;	/* 倒すときの奥行きの見え方。小さいほど遠近が強い */
+  --layer-push: -140px;	/* 下の階層へ行くとき、倒しながら奥へ遠ざける距離 */
+  --layer-lift: 60px;	/* 上の階層へ戻るとき、起こしながら手前へ寄せる距離 */
+  --layer-tilt: 12deg;
+  --layer-shift: 32px;	/* 移った先で、本文が出てくる距離 */
+  --heading-size: 1.8rem;	/* 一覧と節の見出しの大きさ。道の始まりの点の高さもこれで決まる */
+  --heading-leading: 1.8;
 
   --font-display: "Shippori Mincho", serif;
   --font-body: "Noto Sans JP", system-ui, sans-serif;
@@ -81,8 +110,9 @@ a { color: inherit; }
 .section__heading {
   margin: 0 0 var(--space-l);
   font-family: var(--font-display);
-  font-size: 1.8rem;
+  font-size: var(--heading-size);
   font-weight: 500;
+  line-height: var(--heading-leading);
   letter-spacing: 0.08em;
 }
 .section__heading::after {
@@ -91,15 +121,22 @@ a { color: inherit; }
   width: 40px;
   height: 2px;
   margin-top: var(--space-xs);
-  background: var(--color-team);
+  background: var(--color-rail);	/* 道の始まりと今読んでいる節だけ点ける（「道の線と街灯」） */
+  transition: background-color var(--route-travel);
 }
 
 /* ---------- 作品一覧（目次） ---------- */
+.section.route { padding-left: calc(var(--space-l) + var(--route-gutter)); }	/* 左の溝に道の線を通す */
+.route-start {	/* 見出しと目次。道の始まりで、点は見出しの 1 行目の真ん中に置く */
+  --stop-offset: calc(var(--heading-size) * var(--heading-leading) / 2);
+  --route-gap: var(--space-xxl);
+  --next-stop-offset: 0px;	/* 次の区切り（作品）の点は、作品の上の線の高さにある */
+  margin-bottom: var(--route-gap);
+}
 .work-index {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: var(--space-m);
-  margin-bottom: var(--space-xxl);
 }
 .index-card {
   display: block;
@@ -110,6 +147,7 @@ a { color: inherit; }
   text-decoration: none;
   transition: border-color 0.2s, transform 0.2s;
 }
+.index-card[data-route="current"] { border-color: var(--color-lamp-edge); }	/* 今読んでいる作品を、目次でも示す */
 .index-card:hover { border-color: var(--color-accent); transform: translateY(-2px); }
 .index-card img { width: 100%; aspect-ratio: var(--video-ratio); object-fit: cover; }
 .index-card__body { display: grid; gap: 2px; padding: var(--space-s); }
@@ -121,20 +159,27 @@ a { color: inherit; }
 .badge {
   display: inline-block;
   padding: 0 var(--space-xs);
+  border: 1px solid var(--color-line);
   border-radius: 3px;
+  color: var(--color-text-sub);
   font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.8;
 }
-.badge--solo { background: var(--color-solo); color: var(--color-text); }
-.badge--team { background: var(--color-team); color: var(--color-text); }
 
 /* ---------- 作品1つぶん ---------- */
 .work {
+  --stop-offset: 0px;	/* 点は作品の上の線の高さに置く */
+  --route-gap: var(--space-xl);
   padding-top: var(--space-xl);
-  margin-bottom: var(--space-xl);
+  margin-bottom: var(--route-gap);
   border-top: 1px solid var(--color-line);
+  color: var(--color-text-dim);
+  transition: color var(--route-travel), border-color var(--route-travel);
 }
+.work[data-route="current"] { color: var(--color-text); border-top-color: var(--color-lamp-edge); transition-delay: var(--route-arrive); }
+.work :is(img, iframe) { filter: brightness(var(--media-dim)) saturate(var(--media-dim)); transition: filter var(--route-travel); }
+.work[data-route="current"] :is(img, iframe) { filter: none; transition-delay: var(--route-arrive); }
 .work__main {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
@@ -205,7 +250,6 @@ a { color: inherit; }
 }
 .highlight h4 {
   margin: 0 0 var(--space-xs);
-  color: var(--color-item);
   font-family: var(--font-display);
   font-size: 1.2rem;
   font-weight: 700;
@@ -229,7 +273,7 @@ a { color: inherit; }
 .metrics thead th:first-child { text-align: left; font-weight: 400; }
 .metrics thead th { color: var(--color-text-sub); font-weight: 400; font-size: 0.8rem; }
 .metrics td { color: var(--color-text-sub); }
-.metrics .metrics__after { color: var(--color-text); background: var(--color-surface-raised); }
+.metrics .metrics__after { color: inherit; background: var(--color-surface-raised); }	/* 灯りの点いていない作品では、ほかの文字と一緒に暗くする */
 .metrics .metrics__change { color: var(--color-accent); font-weight: 700; }
 
 /* ---------- スクリーンショット ---------- */
@@ -288,11 +332,50 @@ html:has(.lightbox[open]) { overflow: hidden; }	/* 拡大中に後ろのペー�
 .detail__header .panel__link { justify-self: start; }
 .detail__header .meta { margin-top: var(--space-m); }
 .detail__contents { position: sticky; top: calc(var(--header-height) + var(--space-m)); align-self: start; font-size: 0.9rem; }
-.detail__contents p { margin: 0 0 var(--space-xs); color: var(--color-accent); }
-.detail__contents ul { margin: 0; padding: 0; list-style: none; border-left: 1px solid var(--color-line); }
-.detail__contents a { display: block; padding: 4px var(--space-s); color: var(--color-text-sub); text-decoration: none; }
+.detail__contents p { margin: 0 0 var(--space-xs); color: var(--color-text-sub); }
+.detail__contents ul { margin: 0; padding: 0; list-style: none; }
+.detail__contents a { position: relative; display: block; padding: 4px var(--space-s); color: var(--color-text-sub); text-decoration: none; transition: color var(--route-travel); }
 .detail__contents a:hover { color: var(--color-accent); }
-.detail__section { margin-bottom: var(--space-xl); scroll-margin-top: var(--space-m); }
+
+/* 目次を道にする。項目ごとに点を置き、今読んでいる節まで線を埋める（route-light.js が目次にも印を写す） */
+.detail__contents a::before {	/* 点 */
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: calc(var(--map-stop-size) / -2);
+  width: var(--map-stop-size);
+  height: var(--map-stop-size);
+  border-radius: 50%;
+  background: var(--color-rail);
+  translate: 0 -50%;
+  transition: background-color var(--route-travel), box-shadow var(--route-travel);
+}
+.detail__contents a::after {	/* 次の項目の点までの線 */
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(var(--rail-width) / -2);
+  width: var(--rail-width);
+  height: 100%;
+  background: linear-gradient(var(--color-accent), var(--color-accent)) top / 100% 0% no-repeat, var(--color-rail);
+  transition: background-size var(--route-travel) ease-out;
+}
+.detail__contents li:last-child a::after { content: none; }
+.detail__contents a[data-route="passed"]::before { background-color: var(--color-lamp-edge); }
+.detail__contents a[data-route="passed"]::after { background-size: 100% 100%; }
+.detail__contents a[data-route="current"] { color: var(--color-text); transition-delay: var(--route-arrive); }
+.detail__contents a[data-route="current"]::before {
+  background-color: var(--color-accent);
+  box-shadow: 0 0 0 var(--lamp-halo) var(--color-lamp-halo), 0 0 var(--lamp-blur) var(--color-accent);
+  transition-delay: var(--route-arrive);
+}
+
+/* 節ごとの明るさ。今読んでいる節だけ文字と絵を明るくする */
+.detail__section { margin-bottom: var(--space-xl); scroll-margin-top: var(--space-m); color: var(--color-text-dim); transition: color var(--route-travel); }
+.detail__section[data-route="current"] { color: var(--color-text); transition-delay: var(--route-arrive); }
+.detail__section :is(img, video) { filter: brightness(var(--media-dim)) saturate(var(--media-dim)); transition: filter var(--route-travel); }
+.detail__section[data-route="current"] :is(img, video) { filter: none; transition-delay: var(--route-arrive); }
 .detail__section .section__heading { margin-bottom: var(--space-m); font-size: 1.2rem; }
 /* 左に絵、右に説明 */
 .detail__row { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--space-l); align-items: center; margin-bottom: var(--space-l); }
@@ -300,7 +383,7 @@ html:has(.lightbox[open]) { overflow: hidden; }	/* 拡大中に後ろのペー�
 .detail__text { grid-area: 1 / 2; min-width: 0; }
 .detail__text h3,
 .detail__groups h3 { margin: 0 0 var(--space-xs); font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; }
-.detail__text h3 { color: var(--color-detail-item); font-size: 1.7rem; line-height: 1.4; }	/* 節の表題より項目の見出しを目立たせる */
+.detail__text h3 { font-size: 1.7rem; line-height: 1.4; }	/* 節の表題より項目の見出しを目立たせる */
 .detail__text > p { margin: 0 0 var(--space-xs); }
 .detail__text > .work__genre { margin-top: var(--space-xs); }
 .detail__groups { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-l); }
@@ -321,44 +404,174 @@ html:has(.lightbox[open]) { overflow: hidden; }	/* 拡大中に後ろのペー�
 /* ---------- ヘッダー：今いるページ ---------- */
 .site-header__nav a[aria-current="page"] { color: var(--color-text); }
 
-/* ---------- ホーム ---------- */
+/* ---------- 道の線と街灯 ---------- */
 
-/* 本文と切り離した、画面幅いっぱいの見出しの帯。うっすらした斜めの面を2枚重ねる */
-.hero {
-  display: grid;
-  place-items: center;
-  min-height: clamp(160px, 22vw, 240px);
-  padding: var(--space-l);
-  background:
-    linear-gradient(115deg, transparent 18%, var(--color-hero-shade) 18% 38%, transparent 38%),
-    linear-gradient(65deg, transparent 62%, var(--color-hero-shade) 62% 80%, transparent 80%),
-    var(--color-surface-raised);
-  border-bottom: 1px solid var(--color-line);
+/*
+ * サイト全体を夜道の街灯に見立てる。
+ * 暗い区切りは今は読まなくてよい所で、灯りの点いた区切りが今読む所。
+ * 色は街灯の琥珀色（--color-accent）1 色だけにし、道の線と明るさの差で目を運ぶ。
+ * どの区切りに灯りを点けるかは route-light.js が data-route で印を付け、明るさは各ページの節で決める。
+ * ホームとゲーム一覧は、区切りの左に --route-gutter の溝を空け、点と線を区切りの ::before と ::after で描く。
+ * 詳細ページは、目次を道にする（「作品の詳細ページ」の節）
+ */
+@property --lamp {	/* 区切りに落ちる灯りの強さ。0 で消え、1 で点く。登録すると数として滑らかに変えられる */
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
 }
-.hero__title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  line-height: 1.2;
+
+.route [data-stop] { position: relative; }	/* 点と線の基準 */
+
+/* 街灯の点。区切りの上の辺から --stop-offset の高さに置く */
+.route [data-stop]::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--stop-offset) - var(--stop-size) / 2);
+  left: calc(var(--route-x) - var(--route-gutter) - var(--stop-size) / 2);
+  width: var(--stop-size);
+  height: var(--stop-size);
+  border: var(--rail-width) solid var(--color-rail);
+  border-radius: 50%;
+  background: var(--color-bg);
+  transition: border-color var(--route-travel), background-color var(--route-travel), box-shadow var(--route-travel);
 }
+
+/* 次の点までの道の線。灯りが通り過ぎた分を、琥珀色で上から埋める */
+.route [data-stop]::after {
+  content: "";
+  position: absolute;
+  top: var(--stop-offset);
+  left: calc(var(--route-x) - var(--route-gutter) - var(--rail-width) / 2);
+  width: var(--rail-width);
+  height: calc(100% + var(--route-gap) - var(--stop-offset) + var(--next-stop-offset, var(--stop-offset)));	/* 区切りの下の間を越えて、次の区切りの点まで */
+  background: linear-gradient(var(--color-accent), var(--color-accent)) top / 100% 0% no-repeat, var(--color-rail);
+  transition: background-size var(--route-travel) ease-out;
+}
+.route [data-stop]:last-child::after { content: none; }	/* 最後の区切りの先に道は無い */
+
+.route [data-route="passed"]::before { border-color: var(--color-accent); }
+.route [data-route="passed"]::after { background-size: 100% 100%; }
+.route [data-route="current"]::before,
+.route [data-stop="start"]::before {	/* 道の始まりの街灯は、通り過ぎた後も点いたままにする */
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  box-shadow: 0 0 0 var(--lamp-halo) var(--color-lamp-halo), 0 0 var(--lamp-blur) var(--color-accent);
+}
+.route [data-route="current"]::before { transition-delay: var(--route-arrive); }	/* 線が届いてから点ける */
+
+/* 見出しの下の短い線も道の一部にし、道の始まりと今読んでいる節だけ点ける */
+.route-start .section__heading::after,
+[data-route="current"] > .section__heading::after { background: var(--color-accent); transition-delay: var(--route-arrive); }
+
+/* 動きを減らす設定では、線の動きを止め、灯りはすぐ点ける */
+@media (prefers-reduced-motion: reduce) {
+  :root { --route-travel: 0ms; --route-arrive: 0ms; }
+}
+
+/* ---------- 階層の行き来（layer-move.js が印を付ける） ---------- */
+
+/*
+ * ホーム → ゲーム一覧 → 作品の詳細 の順に 1 段ずつ深くなる。
+ * 下へ行くときは本文を奥へ倒して離れ、移った先では下から出てくる。
+ * 上へ戻るときは本文を手前へ起こして離れ、移った先では上から下りてくる。
+ * 離れる動きの軸は、layer-move.js が画面の上の辺の高さを --layer-origin-y に入れる
+ */
+main { transform-origin: 50% var(--layer-origin-y, 0px); }
+html[data-arriving="down"] main { animation: layer-arrive-down var(--layer-duration) ease-out both; }
+html[data-arriving="up"] main { animation: layer-arrive-up var(--layer-duration) ease-out both; }
+html[data-leaving="down"] main { animation: layer-leave-down var(--layer-duration) ease-in forwards; }	/* 出てくる途中で押されても、離れる動きを先にする */
+html[data-leaving="up"] main { animation: layer-leave-up var(--layer-duration) ease-in forwards; }
+
+@keyframes layer-leave-down {
+  to { opacity: 0; transform: perspective(var(--layer-depth)) translateZ(var(--layer-push)) rotateX(var(--layer-tilt)); }
+}
+@keyframes layer-leave-up {
+  to { opacity: 0; transform: perspective(var(--layer-depth)) translateZ(var(--layer-lift)) rotateX(calc(-1 * var(--layer-tilt))); }
+}
+@keyframes layer-arrive-down {
+  from { opacity: 0; transform: translateY(var(--layer-shift)); }
+}
+@keyframes layer-arrive-up {
+  from { opacity: 0; transform: translateY(calc(-1 * var(--layer-shift))); }
+}
+
+/* ---------- ホーム ---------- */
 
 .home {
   display: grid;
-  gap: var(--space-m);
+  gap: var(--route-gap);
   max-width: var(--content-width);
   margin: 0 auto;
   padding: var(--space-xl) var(--space-l);
+  padding-left: calc(var(--space-l) + var(--route-gutter));	/* 左の溝に道の線を通す */
 }
+
+/* 道の始まり。開いたときに街灯が瞬いてから点き、そこから最初の区切りへ線が伸びる */
+.hero {
+  --hero-size: clamp(2rem, 5vw, 3.2rem);
+  --hero-leading: 1.2;
+  border: 1px solid transparent;	/* 点と線は枠の内側から測るので、枠のある区切りと同じ太さの枠を持たせる */
+  padding: calc(var(--stop-offset) - var(--hero-size) * var(--hero-leading) / 2) 0 var(--space-l);	/* 見出しの 1 行目の真ん中を点の高さにそろえる */
+}
+.hero__title {
+  position: relative;	/* 灯りより手前に出す */
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--hero-size);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: var(--hero-leading);
+}
+.hero__lamp {	/* 始まりの街灯から地面に落ちる灯り */
+  position: absolute;
+  top: calc(var(--stop-offset) - var(--lamp-pool));
+  left: calc(var(--route-x) - var(--route-gutter) - var(--lamp-pool));
+  width: calc(var(--lamp-pool) * 2);
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, var(--color-lamp-pool), transparent);
+  pointer-events: none;
+  animation: lamp-on var(--lamp-on) linear both;
+}
+.route .hero::before { animation: lamp-on var(--lamp-on) linear both; }	/* 灯りと同じ拍子で瞬く */
+
+@keyframes lamp-on {	/* 古い街灯のように、2 回瞬いてから点く */
+  0% { opacity: 0; }
+  15% { opacity: 0.8; }
+  22% { opacity: 0.1; }
+  40% { opacity: 0.9; }
+  48% { opacity: 0.25; }
+  100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__lamp,
+  .route .hero::before { animation: none; }
+}
+
+/*
+ * 区切りの明るさで優先度を表す。
+ * 灯りの点いていない区切りは面も文字も絵も落とし、点いた区切りだけ明るくして左上の街灯から灯りを落とす
+ */
 .panel {
-  position: relative;	/* パネル全体に広げたリンクの基準 */
-  min-width: 0; /* 中の SVG が横にはみ出したとき、グリッドが広がらないように */
+  position: relative;	/* パネル全体に広げたリンクと、街灯の点の基準 */
+  min-width: 0;	/* 中の SVG が横にはみ出したとき、グリッドが広がらないように */
   padding: var(--space-m) var(--space-l);
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
-  background: var(--color-surface);
-  transition: border-color 0.2s;
+  background:
+    radial-gradient(circle at 0 var(--stop-offset), color-mix(in srgb, var(--color-accent) calc(var(--lamp) * var(--lamp-strength)), transparent), transparent var(--lamp-reach)),
+    var(--color-surface-dim);
+  color: var(--color-text-dim);
+  transition-property: --lamp, border-color, background-color, color;
+  transition-duration: var(--route-travel);
+}
+.panel[data-route="current"] {
+  --lamp: 1;
+  border-color: var(--color-lamp-edge);
+  background-color: var(--color-surface-lit);
+  color: var(--color-text);
+  transition-delay: var(--route-arrive);
 }
 .panel__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-m); margin-bottom: var(--space-s); }
 .panel__head:last-child { margin-bottom: 0; }	/* 見出しだけのパネル（GitHub）は、上下の余白をそろえる */
@@ -393,18 +606,20 @@ html:has(.lightbox[open]) { overflow: hidden; }	/* 拡大中に後ろのペー�
   font-size: 0.7rem;
   font-weight: 400;
 }
+.home a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 
 /* グラフの文字 */
 .chart-label { fill: var(--color-text-sub); font-family: var(--font-body); font-size: 10px; }
 
-/* AtCoder のレート */
+/* AtCoder のレート。レートの色は AtCoder の段の意味を持つので、琥珀色のほかに色を使うのはここだけ */
 .stats { display: flex; flex-wrap: wrap; gap: var(--space-l); margin: 0 0 var(--space-s); }
 .stats dt { color: var(--color-text-sub); font-size: 0.78rem; }
 .stats dd { display: flex; align-items: center; gap: 6px; margin: 0; font-family: var(--font-mono); font-size: 1.4rem; }
 .stats dd small { font-family: var(--font-body); font-size: 0.8rem; color: var(--color-text-sub); }
 .stats__swatch { width: 10px; height: 10px; border-radius: 50%; }
 .rating { overflow-x: auto; }
-.rating__svg { display: block; width: 100%; min-width: 480px; height: auto; }
+.rating__svg { display: block; width: 100%; min-width: 480px; height: auto; filter: brightness(var(--chart-dim)); transition: filter var(--route-travel); }
+.panel[data-route="current"] .rating__svg { filter: none; transition-delay: var(--route-arrive); }
 .rating__band { opacity: 0.22; }
 .rating__line { fill: none; stroke: var(--color-text); stroke-width: 1.5; }
 .rating__point { stroke: var(--color-bg); stroke-width: 1.5; }
@@ -428,7 +643,15 @@ html:has(.lightbox[open]) { overflow: hidden; }	/* 拡大中に後ろのペー�
 }
 .games-entry:hover { border-color: var(--color-accent); }
 .games-entry__thumbs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
-.games-entry__thumbs img { width: 100%; aspect-ratio: var(--video-ratio); object-fit: cover; border-radius: 4px; }
+.games-entry__thumbs img {
+  width: 100%;
+  aspect-ratio: var(--video-ratio);
+  object-fit: cover;
+  border-radius: 4px;
+  filter: brightness(var(--media-dim)) saturate(var(--media-dim));
+  transition: filter var(--route-travel);
+}
+.games-entry[data-route="current"] .games-entry__thumbs img { filter: none; transition-delay: var(--route-arrive); }
 .games-entry__body p { margin: var(--space-xs) 0 0; color: var(--color-text-sub); font-size: 0.9rem; }
 .games-entry__arrow { display: inline-block; margin-top: var(--space-m); color: var(--color-accent); font-size: 1.6rem; transition: transform 0.2s; }
 .games-entry:hover .games-entry__arrow { transform: translateX(6px); }
@@ -441,15 +664,20 @@ html:has(.lightbox[open]) { overflow: hidden; }	/* 拡大中に後ろのペー�
   .work__main { grid-template-columns: 1fr; }
   .site-header { padding: 0 var(--space-m); }
   .section { padding-left: var(--space-m); padding-right: var(--space-m); }
+  .section.route { padding-left: calc(var(--space-m) + var(--route-gutter)); }
   .highlights { grid-template-columns: 1fr; }
   /* スマホでは目次を2列にして、作品一覧が縦に長くなりすぎないようにする */
-  .work-index { grid-template-columns: repeat(2, 1fr); gap: var(--space-s); margin-bottom: var(--space-xl); }
+  .route-start { --route-gap: var(--space-xl); }
+  .work-index { grid-template-columns: repeat(2, 1fr); gap: var(--space-s); }
   .index-card__body span:last-child { display: none; }
-  .home { padding: var(--space-l) var(--space-m); }
+  :root { --route-gutter: 32px; --route-x: 8px; }	/* 狭い画面では道の溝を細くして、区切りの幅を残す */
+  .home { padding: var(--space-l) var(--space-m); padding-left: calc(var(--space-m) + var(--route-gutter)); }
   .detail { grid-template-columns: minmax(0, 1fr); gap: var(--space-l); padding: var(--space-m); }
   .detail__contents { position: static; }
   .detail__contents ul { display: grid; grid-template-columns: 1fr 1fr; border-left: 0; }
   .detail__contents a { padding-left: 0; }
+  .detail__contents a::before,
+  .detail__contents a::after { content: none; }	/* 2 列に並べた目次では線がつながらないので、文字の明るさだけで今の節を示す */
   .detail__row { grid-template-columns: minmax(0, 1fr); gap: var(--space-s); }
   .detail__media,
   .detail__text { grid-area: auto; }

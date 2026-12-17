@@ -9,20 +9,24 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/layer-move.js"></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="site-header__logo" href="index.html" data-profile="handle">madoromi</a>
+    <a class="site-header__logo" href="index.html" data-profile="handle" data-layer="up">madoromi</a>
     <nav class="site-header__nav" aria-label="サイト内リンク">
-      <a href="index.html">ホーム</a>
+      <a href="index.html" data-layer="up">ホーム</a>
       <a href="games.html" aria-current="page">制作したゲーム一覧</a>
     </nav>
   </header>
 
   <main id="top">
-    <section class="section" id="works" aria-labelledby="works-heading">
-      <h1 class="section__heading" id="works-heading">制作したゲーム一覧</h1>
-      <nav class="work-index" id="work-index" aria-label="作品一覧"></nav>
+    <!-- 見出しと目次を道の始まりにして、作品（games.js が作る）を上から順に道の線でつなぐ（route-light.js） -->
+    <section class="section route" id="works" aria-labelledby="works-heading" data-route-root>
+      <div class="route-start" data-stop="start">
+        <h1 class="section__heading" id="works-heading">制作したゲーム一覧</h1>
+        <nav class="work-index" id="work-index" aria-label="作品一覧" data-route-map></nav>
+      </div>
       <div id="work-list"></div>
     </section>
   </main>
@@ -36,5 +40,6 @@
   <script src="js/common.js"></script>
   <script src="js/parts.js"></script>
   <script src="js/games.js"></script>
+  <script src="js/route-light.js"></script>
 </body>
 </html>

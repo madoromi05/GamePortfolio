@@ -16,7 +16,7 @@ function createCover(work) {
 
 function createLinks(work) {
   const links = el("div", { class: "links" });
-  if (work.detailUrl) links.append(el("a", { class: "button button--primary", href: work.detailUrl, text: "詳しい紹介を見る" }));
+  if (work.detailUrl) links.append(el("a", { class: "button button--primary", href: work.detailUrl, "data-layer": "down", text: "詳しい紹介を見る" }));
   if (work.githubUrl) {
     links.append(el("a", { class: `button ${work.detailUrl ? "button--outline" : "button--primary"}`, href: work.githubUrl, target: "_blank", rel: "noopener", text: "GitHub でコードを見る" }));
   } else {
@@ -47,7 +47,7 @@ function createWorkSection(work, index) {
     createMeta(work.meta),
   ]);
 
-  return el("section", { class: "work", id: work.id }, [
+  return el("section", { class: "work", id: work.id, "data-stop": "" }, [
     el("div", { class: "work__main" }, [
       el("div", { class: "work__media" }, [createCover(work), createVideo(work)]),
       info,

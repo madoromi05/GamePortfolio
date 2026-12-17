@@ -9,22 +9,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/layer-move.js"></script>
 </head>
 <body>
   <header class="site-header">
     <a class="site-header__logo" href="index.html" data-profile="handle">madoromi</a>
     <nav class="site-header__nav" aria-label="サイト内リンク">
       <a href="index.html" aria-current="page">ホーム</a>
-      <a href="games.html">制作したゲーム一覧</a>
+      <a href="games.html" data-layer="down">制作したゲーム一覧</a>
     </nav>
   </header>
 
-  <div class="hero">
-    <h1 class="hero__title">ポートフォリオ</h1>
-  </div>
+  <!-- data-stop の付いた区切りを、上から順に道の線でつなぐ（route-light.js）。見出しは道の始まりで、灯りは点けない -->
+  <main class="home route" data-route-root>
+    <div class="hero" data-stop="start">
+      <span class="hero__lamp" data-lamp aria-hidden="true"></span>
+      <h1 class="hero__title">ポートフォリオ</h1>
+    </div>
 
-  <main class="home">
-    <a class="panel games-entry" href="games.html">
+    <a class="panel games-entry" href="games.html" data-stop data-layer="down">
       <div class="games-entry__thumbs" id="games-thumbs"></div>
       <div class="games-entry__body">
         <h2 class="panel__title">制作したゲーム一覧</h2>
@@ -33,14 +36,14 @@
       </div>
     </a>
 
-    <section class="panel" id="github" aria-labelledby="github-heading">
+    <section class="panel" id="github" aria-labelledby="github-heading" data-stop>
       <div class="panel__head">
         <h2 class="panel__title" id="github-heading">GitHub</h2>
         <a class="panel__link" data-profile-link="githubUrl" href="#" target="_blank" rel="noopener">GitHub を見る</a>
       </div>
     </section>
 
-    <section class="panel" id="blog" aria-labelledby="blog-heading">
+    <section class="panel" id="blog" aria-labelledby="blog-heading" data-stop>
       <div class="panel__head">
         <h2 class="panel__title" id="blog-heading">ブログ</h2>
         <a class="panel__link" data-profile-link="blogUrl" href="#" target="_blank" rel="noopener">ブログを見る</a>
@@ -48,7 +51,7 @@
       <ul class="posts" id="blog-posts"></ul>
     </section>
 
-    <section class="panel" id="atcoder" aria-labelledby="atcoder-heading">
+    <section class="panel" id="atcoder" aria-labelledby="atcoder-heading" data-stop>
       <div class="panel__head">
         <h2 class="panel__title" id="atcoder-heading">AtCoder</h2>
         <a class="panel__link" data-profile-link="atcoderUrl" href="#" target="_blank" rel="noopener">AtCoder を見る</a>
@@ -62,9 +65,13 @@
     <small>&copy; 2026 <span data-profile="handle"></span></small>
   </footer>
 
-  <!-- 内容（data.js）と共通の道具（common.js）を先に読み、それを使って表示（home.js）を組み立てる -->
+  <!--
+    内容（data.js）と共通の道具（common.js）を先に読み、それを使って表示（home.js）を組み立てる。
+    道の線と灯り（route-light.js）と階層の行き来（<head> の layer-move.js）は表示の中身を知らないので別に置く
+  -->
   <script src="js/data.js"></script>
   <script src="js/common.js"></script>
   <script src="js/home.js"></script>
+  <script src="js/route-light.js"></script>
 </body>
 </html>

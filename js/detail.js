@@ -60,7 +60,7 @@ function createGroups(groups) {
 }
 
 function createSection(work, section) {
-  return el("section", { class: "detail__section", id: section.id, "aria-labelledby": `${section.id}-heading` }, [
+  return el("section", { class: "detail__section", id: section.id, "aria-labelledby": `${section.id}-heading`, "data-stop": "" }, [
     el("h2", { class: "section__heading", id: `${section.id}-heading`, text: section.heading }),
     ...(section.rows ?? []).map(createRow),
     section.showMetrics ? createMetrics(work.highlights.find((highlight) => highlight.metrics).metrics) : null,
@@ -73,7 +73,7 @@ function createSection(work, section) {
 /* ---------- 目次と見出し ---------- */
 
 function createContents(sections) {
-  return el("nav", { class: "detail__contents", "aria-label": "目次" }, [
+  return el("nav", { class: "detail__contents", "aria-label": "目次", "data-route-map": "" }, [
     el("p", { text: "目次" }),
     el("ul", {}, sections.map((section) => el("li", {}, [el("a", { href: `#${section.id}`, text: section.heading })]))),
   ]);
@@ -81,7 +81,7 @@ function createContents(sections) {
 
 function createHeader(work) {
   return el("header", { class: "detail__header" }, [
-    el("a", { class: "panel__link", href: `games.html#${work.id}`, text: "← 制作したゲーム一覧" }),
+    el("a", { class: "panel__link", href: `games.html#${work.id}`, "data-layer": "up", text: "← 制作したゲーム一覧" }),
     el("div", { class: "detail__row" }, [
       el("div", { class: "detail__text" }, [
         el("h1", { class: "work__title", text: work.title }),
@@ -96,7 +96,7 @@ function createHeader(work) {
 function createFooterLinks(work) {
   return el("div", { class: "links" }, [
     el("a", { class: "button button--primary", href: work.githubUrl, target: "_blank", rel: "noopener", text: "GitHub でコードを見る" }),
-    el("a", { class: "button button--outline", href: `games.html#${work.id}`, text: "一覧へ戻る" }),
+    el("a", { class: "button button--outline", href: `games.html#${work.id}`, "data-layer": "up", text: "一覧へ戻る" }),
   ]);
 }
 
@@ -108,7 +108,7 @@ function render() {
   document.getElementById("detail").append(
     createHeader(work),
     createContents(DETAIL.sections),
-    el("div", { class: "detail__body" }, [...DETAIL.sections.map((section) => createSection(work, section)), createFooterLinks(work)])
+    el("div", { class: "detail__body", "data-route-root": "" }, [...DETAIL.sections.map((section) => createSection(work, section)), createFooterLinks(work)])
   );
   // 目次の先はこのファイルが作るので、#付きで開かれた場合はここで移動し直す
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

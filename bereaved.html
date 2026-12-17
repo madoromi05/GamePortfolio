@@ -9,13 +9,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/layer-move.js"></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="site-header__logo" href="index.html" data-profile="handle">madoromi</a>
+    <a class="site-header__logo" href="index.html" data-profile="handle" data-layer="up">madoromi</a>
     <nav class="site-header__nav" aria-label="サイト内リンク">
-      <a href="index.html">ホーム</a>
-      <a href="games.html">制作したゲーム一覧</a>
+      <a href="index.html" data-layer="up">ホーム</a>
+      <a href="games.html" data-layer="up">制作したゲーム一覧</a>
     </nav>
   </header>
 
@@ -31,5 +32,6 @@
   <script src="js/parts.js"></script>
   <script src="js/bereaved.js"></script>
   <script src="js/detail.js"></script>
+  <script src="js/route-light.js"></script>
 </body>
 </html>

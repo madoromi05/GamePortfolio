@@ -5,11 +5,9 @@
 
 const YOUTUBE_EMBED_BASE = "https://www.youtube-nocookie.com/embed/";
 const LIGHTBOX_MAX_SCALE = 2;	// 小さい画像を元の大きさの何倍まで広げるか。広げすぎるとぼやける
-const PRODUCTION_SOLO = "個人制作";
 
-function productionBadge(production) {
-  const kind = production === PRODUCTION_SOLO ? "solo" : "team";
-  return el("span", { class: `badge badge--${kind}`, text: production });
+function productionBadge(production) {	// 個人制作とチーム制作は札の文字で見分ける。色を分けると、琥珀色のほかに意味の決まっていない色が増えるため
+  return el("span", { class: "badge", text: production });
 }
 
 /* ---------- 動画（YouTube のプレーヤーをそのまま置く。再生ボタンも YouTube の物） ---------- */
