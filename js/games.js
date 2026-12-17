@@ -49,7 +49,7 @@ function createWorkSection(work, index) {
 
   return el("section", { class: "work", id: work.id }, [
     el("div", { class: "work__main" }, [
-      el("div", { class: "work__media" }, [createCover(work), createVideo(work)]),
+      createVideo(work) ?? createCover(work),	// 動画がある作品は動画だけを出す。表紙は動画の最初の画面と同じなので重ねない
       info,
     ]),
     el("div", { class: "highlights" }, work.highlights.map(createHighlight)),

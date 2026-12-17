@@ -174,3 +174,18 @@ const WORKS = [
     ],
   },
 ];
+
+/*
+ * ホームの「使える技術」に並べる道具
+ * icon    : assets/icons にある本物のロゴ。描き直したロゴは使わない
+ * iconInk : 黒一色のロゴ。暗い背景では白く反転して見せる
+ * body    : どの作品の何に使ったか。作品の文章と食い違わないように、WORKS の内容から書く
+ */
+const SKILLS = [
+  { name: "C++", icon: "assets/icons/c-plusplus.svg", body: "LAST DROP のすべてと、フリップダッシュのゲーム側を書きました。" },
+  { name: "DirectX11 / HLSL", icon: "assets/icons/hlsl.svg", body: "LAST DROP の描画を自作し、遺族写真のホラー演出のシェーダーも書きました。" },
+  { name: "Unity", icon: "assets/icons/unity.svg", iconInk: true, body: "遺族写真の自動マップ生成と、BleakCage のカード戦闘を作りました。" },
+  { name: "C#", icon: "assets/icons/c-sharp.svg", body: "BleakCage のコマンドパターンと、カードの CSV を読み込むエディタ拡張を書きました。" },
+  { name: ".NET", icon: "assets/icons/dotnet.svg", body: "フリップダッシュの UDP サーバーを作り、1〜4 人で同期して遊べるようにしました。" },
+  { name: "Git / Sourcetree", icon: "assets/icons/git.svg", body: "4 作品すべてを Git で管理しました。チーム制作の 2 作品でも使っています。" },
+];

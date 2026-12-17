@@ -16,3 +16,13 @@ npm-debug.log*
 
 # ---- 注意：data/stats.json は除外しない ----
 # GitHub Actions が更新し、サイトが読み込むファイルなので、リポジトリに必要。
+
+# ---- デザインの検査が作るファイル ----
+# 検査用の Chrome の設定・撮影した画面・検査の記録。サイトには要らない
+.taste-skill/
+shots/
+
+# ---- Claude Code のスキル ----
+# 手元でページを作り直すときの道具。サイトには要らない
+.claude/skills/
+skills-lock.json

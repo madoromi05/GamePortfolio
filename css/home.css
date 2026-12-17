@@ -1,0 +1,105 @@
+/*
+ * ホームだけの見た目。色・余白・ボタン・カードは assets/system.css（スキルの部品）が決めるので、
+ * ここには部品に無い物だけを書く。数値はスキルの段（--s-*）と色（--ink など）から取る
+ */
+
+/* 配られた書体は英数字用なので、日本語の文字は Noto Sans JP で出す */
+:root {
+  --font-display: "Sora", "Noto Sans JP", system-ui, sans-serif;
+  --font-text: "Figtree", "Noto Sans JP", system-ui, sans-serif;
+}
+h1, h2, h3 { word-break: auto-phrase; }	/* 日本語の見出しを単語の途中で折り返さない */
+#skills, #activity { --hm: 2; }	/* スマホでは縦に積むと 1 画面に収まらないので 2 画面にする */
+/* 地の模様（bg-*）は高さの下限を自分で決めるので、区切りの画面の数に合わせ直す */
+#works, #activity { --g-screen: calc(var(--h, 1) * 100svh); }
+@media (max-width: 639px) {
+  #works, #activity { --g-screen: calc(var(--hm, var(--h, 1)) * 100lvh); }
+}
+
+/* ---------- 作品のカード ---------- */
+#works .panel { --p-h: 0px; flex: none; aspect-ratio: 16 / 9; }	/* 表紙は 16:9 の画面なので、題字が切れないように丸ごと見せる */
+/* 表紙を 16:9 のまま見せるので、行を画面の下まで伸ばさない。伸ばすとカードの中に空の帯ができる */
+@media (min-width: 1024px) {
+  #works-first { flex: none; }
+  #works-rest { align-self: start; }
+}
+/* タブレットは 4 枚が 1 画面に収まる。2 画面にすると段の間が広すぎて、上下が大きく空く */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #works { --h: 1; }
+  #works > .wrap { grid-template-rows: auto auto; row-gap: var(--card-gap); }	/* 2 画面に分けるための段の間を、カードの間と同じにする */
+}
+/* スマホとタブレットでは、表紙の上下を少し切って 1 画面目にカード 2 枚を収める */
+@media (max-width: 1023px) {
+  #works .panel { flex: 1 1 auto; aspect-ratio: 2 / 1; }	/* 説明の短いカードは、表紙を下まで伸ばして隣と高さをそろえる */
+}
+.work-card h3 a::after { content: ""; position: absolute; inset: 0; z-index: 5; }	/* カードのどこを押しても作品へ飛ぶ */
+.work-card .t-label { margin: 0; color: var(--muted); }	/* スマホで 4 枚を 2 画面に収めるため、題との間を詰める */
+
+/* ---------- 処理を測ってから直す ---------- */
+#measure .mo-la__type { font-size: clamp(48px, 7.5vw, 112px); max-width: none; }	/* 10 文字の一文を 1 行に収める */
+.measure__table { margin-top: var(--s-7); overflow-x: auto; }
+.metrics { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.metrics th,
+.metrics td { padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.metrics th[scope="row"],
+.metrics thead th:first-child { text-align: left; font-weight: 400; padding-left: 0; }
+.metrics thead th { color: var(--muted); font-weight: 500; font-size: var(--t-label); }
+.metrics .metrics__after { font-weight: 500; }
+.metrics .metrics__change { font-weight: 500; }
+.measure__note { margin-top: var(--s-4); }
+@media (max-width: 639px) {
+  .metrics th,
+  .metrics td { padding-inline: var(--s-2); }
+  .metrics th[scope="row"] { white-space: normal; }	/* 項目名だけ折り返し、表を画面の幅に収める */
+}
+
+/* ---------- 使える技術 ---------- */
+.skill-rows > li { grid-template-columns: minmax(0, 1fr); }
+.skill-rows h3 { display: flex; align-items: center; gap: var(--s-3); margin: 0; font-size: var(--t-card); }
+.skill-rows img.ic { height: auto; }	/* 幅と高さの属性は読み込み前の場所取り用。横長のロゴは元の比率で出す */
+.skill-rows > li > p { margin: var(--s-1) 0 0; max-width: none; color: var(--muted); }	/* 説明を 1 行に収める */
+/* デスクトップは写真を行の一覧と同じ高さにし、スマホとタブレットは一覧の下に残る高さを写真で埋める */
+@media (min-width: 1024px) {
+  #skills .fill { flex: none; }
+}
+/* タブレットは一覧を 2 列にして、写真の高さを残す */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .skill-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .skill-rows > li:nth-child(-n + 2) { padding-top: 0; }
+}
+
+/* ---------- ブログ ---------- */
+.posts time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.posts a::after { content: ""; position: absolute; inset: 0; }	/* 行のどこを押しても記事を開く */
+.posts li { position: relative; }
+@media (max-width: 1023px) {
+  .posts > li { grid-template-columns: minmax(0, 1fr); }	/* 日付を題の下に置き、題を列の幅で読ませる */
+  .posts .rows__value { grid-column: 1; grid-row: auto; text-align: left; }
+}
+
+/* ---------- AtCoder のレート ---------- */
+.rating__svg { display: block; width: 100%; height: auto; }
+/* タブレットはブログと AtCoder を左右に並べて 1 画面に収め、グラフは画面の下まで伸ばす */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #activity { display: flex; flex-direction: column; }	/* 地の模様が文字を上下の中央に寄せるので、列を画面の高さまで伸ばせるように戻す */
+  #activity .wrap > .grid { flex: 1 1 auto; align-items: stretch; }
+  #activity .grid > .span-7 { grid-column: 1 / span 6; }
+  #activity .grid > .span-5 { grid-column: 7 / span 6; }
+  #activity .rating-block { display: flex; flex-direction: column; }
+  #activity .rating { flex: 1 1 auto; }
+}
+/* スマホは 2 画面のうち記事の下に残る高さをグラフに回し、次の区切りとの間を他と同じにする */
+@media (max-width: 639px) {
+  #activity .wrap > .grid { flex: 1 1 auto; display: flex; flex-direction: column; gap: var(--card-gap); }
+  #activity .rating-block { flex: 1 1 auto; display: flex; flex-direction: column; }
+  #activity .rating { flex: 1 1 auto; }
+}
+.rating__band { opacity: 0.22; }
+.rating__line { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.rating__point { stroke: var(--bg); stroke-width: 1.5; }
+.chart-label { fill: var(--muted); font-family: var(--font-text); font-size: 12px; }
+.rating-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); margin: 0; }
+.rating-stats dt { color: var(--muted); font-size: var(--t-label); }
+.rating-stats dd { display: flex; align-items: center; gap: var(--s-2); margin: 0; font-family: var(--font-display); font-size: var(--t-h3); }
+.rating-stats__swatch { width: 10px; height: 10px; border-radius: 50%; }
+.panel-empty { margin: 0; color: var(--muted); }

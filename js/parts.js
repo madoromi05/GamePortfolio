@@ -5,11 +5,10 @@
 
 const YOUTUBE_EMBED_BASE = "https://www.youtube-nocookie.com/embed/";
 const LIGHTBOX_MAX_SCALE = 2;	// 小さい画像を元の大きさの何倍まで広げるか。広げすぎるとぼやける
-const PRODUCTION_SOLO = "個人制作";
 
+// 個人制作とチーム制作は、札の文字で分かるので色では分けない
 function productionBadge(production) {
-  const kind = production === PRODUCTION_SOLO ? "solo" : "team";
-  return el("span", { class: `badge badge--${kind}`, text: production });
+  return el("span", { class: "badge", text: production });
 }
 
 /* ---------- 動画（YouTube のプレーヤーをそのまま置く。再生ボタンも YouTube の物） ---------- */
@@ -54,19 +53,26 @@ function createMetrics(rows) {
 
 /* ---------- スクリーンショットの拡大表示 ---------- */
 
-const lightboxImage = el("img", { class: "lightbox__image", alt: "" });
-const lightbox = el("dialog", { class: "lightbox", "aria-label": "画像の拡大表示" }, [
-  el("button", { class: "lightbox__close", type: "button", "aria-label": "閉じる", text: "×" }),
-  lightboxImage,
-]);
-document.body.append(lightbox);
-lightbox.addEventListener("click", () => lightbox.close());	// 閉じるボタン・画像・余白のどこを押しても閉じる
+let lightbox = null;	// 初めて拡大するときに作る。拡大の無いホームでも表の部品を使えるように、読み込んだだけでは作らない
+
+function getLightbox() {
+  if (lightbox) return lightbox;
+  lightbox = el("dialog", { class: "lightbox", "aria-label": "画像の拡大表示" }, [
+    el("button", { class: "lightbox__close", type: "button", "aria-label": "閉じる", text: "×" }),
+    el("img", { class: "lightbox__image", alt: "" }),
+  ]);
+  document.body.append(lightbox);
+  lightbox.addEventListener("click", () => lightbox.close());	// 閉じるボタン・画像・余白のどこを押しても閉じる
+  return lightbox;
+}
 
 function openLightbox(thumbnail) {
-  lightboxImage.src = thumbnail.src;
-  lightboxImage.alt = thumbnail.alt;
-  lightboxImage.style.maxWidth = `${thumbnail.naturalWidth * LIGHTBOX_MAX_SCALE}px`;
-  lightbox.showModal();
+  const box = getLightbox();
+  const image = box.querySelector(".lightbox__image");
+  image.src = thumbnail.src;
+  image.alt = thumbnail.alt;
+  image.style.maxWidth = `${thumbnail.naturalWidth * LIGHTBOX_MAX_SCALE}px`;
+  box.showModal();
 }
 
 function createGalleryItem(image) {
