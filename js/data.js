@@ -8,7 +8,7 @@
 const PROFILE = {
   // 公開サイトなので、氏名・学校・連絡先は載せない。
   // 応募書類（ES・履歴書）にこのサイトの URL を書けば、本人との結び付けは書類側でできる。
-  handle: "madoromi05",
+  handle: "madoromi",
   githubUrl: "https://github.com/madoromi05",
   atcoderUrl: "https://atcoder.jp/users/madoromi05",
   blogUrl: "https://madoromi-game.hatenablog.com/",

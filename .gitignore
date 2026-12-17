@@ -14,5 +14,14 @@ desktop.ini
 node_modules/
 npm-debug.log*
 
+# ---- Claude Code の Skills ----
+# 作業する PC ごとに入れる道具で、サイトの中身ではない
+.claude/skills/
+skills-lock.json
+.taste-skill/
+shots/
+# 自分の PC だけの Claude Code の設定
+.claude/settings.local.json
+
 # ---- 注意：data/stats.json は除外しない ----
 # GitHub Actions が更新し、サイトが読み込むファイルなので、リポジトリに必要。
