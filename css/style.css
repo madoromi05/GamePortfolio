@@ -133,6 +133,8 @@ a { color: inherit; }
   --next-stop-offset: 0px;	/* 次の区切り（作品）の点は、作品の上の線の高さにある */
   margin-bottom: var(--route-gap);
 }
+.work-groups { display: grid; gap: var(--space-l); }
+.work-groups__title { margin: 0 0 var(--space-s); font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; }
 .work-index {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -197,7 +199,7 @@ a { color: inherit; }
 .work__genre { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); margin: var(--space-xs) 0 0; color: var(--color-text-sub); }
 .work__summary { margin: var(--space-m) 0; }
 .work__note { margin: var(--space-m) 0 0; color: var(--color-text-sub); font-size: 0.85rem; }
-.work__media { display: grid; gap: var(--space-s); }	/* 表紙の写真と動画を縦に並べる */
+.work__media { display: grid; gap: var(--space-s); }	/* 動画と表紙の写真を縦に並べる */
 
 /* ---------- 表紙と動画（同じ 16:9 の枠に入れる） ---------- */
 .cover,
@@ -255,6 +257,9 @@ a { color: inherit; }
   font-weight: 700;
 }
 .highlight p { margin: 0; font-size: 0.92rem; }
+.highlight .meta div,
+.detail__section .detail__row .meta div,
+.detail__story .meta div { grid-template-columns: 4em 1fr; }	/* 課題・工夫・結果は名前が短いので、説明の幅を広く取る */
 .highlight__list { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--space-s) 0 0; padding: 0; list-style: none; }
 .highlight__list li {
   padding: 0 var(--space-xs);
@@ -389,6 +394,10 @@ html:has(.lightbox[open]) { overflow: hidden; }	/* 拡大中に後ろのペー�
 .detail__groups { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-l); }
 .detail__groups ul { margin: 0; padding-left: 1.2em; columns: 2; column-gap: var(--space-m); }
 .detail__groups li { break-inside: avoid; }
+.detail__story { margin-bottom: var(--space-l); }
+.detail__story h3 { margin: 0 0 var(--space-xs); font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; }
+.detail__story .meta,
+.detail__section .detail__row .meta { font-size: 0.95rem; }
 .detail__sub { margin-top: var(--space-m); }
 .detail__sub h4 { margin: 0; font-size: 0.95rem; font-weight: 700; }
 .detail__sub p { margin: 0; color: var(--color-text-sub); font-size: 0.9rem; }
@@ -523,6 +532,10 @@ html[data-leaving="up"] main { animation: layer-leave-up var(--layer-duration) e
   letter-spacing: 0.12em;
   line-height: var(--hero-leading);
 }
+.hero__facts { position: relative; display: grid; gap: var(--space-xs); margin: var(--space-m) 0 0; }	/* 灯りより手前に出す */
+.hero__facts div { display: grid; grid-template-columns: 8em 1fr; align-items: baseline; gap: var(--space-m); }	/* 名前の長さが違っても、内容の左端をそろえる */
+.hero__facts dt { color: var(--color-text-sub); font-size: 0.88rem; }
+.hero__facts dd { margin: 0; font-size: 1.1rem; font-weight: 700; word-break: auto-phrase; }
 .hero__lamp {	/* 始まりの街灯から地面に落ちる灯り */
   position: absolute;
   top: calc(var(--stop-offset) - var(--lamp-pool));
@@ -632,6 +645,10 @@ html[data-leaving="up"] main { animation: layer-leave-up var(--layer-duration) e
 .posts a { text-decoration: none; }
 .posts a:hover { color: var(--color-accent); }
 
+/* 代表作 */
+.panel .index-card img { filter: brightness(var(--media-dim)) saturate(var(--media-dim)); transition: filter var(--route-travel); }
+.panel[data-route="current"] .index-card img { filter: none; transition-delay: var(--route-arrive); }
+
 /* ゲーム一覧への入口 */
 .games-entry {
   display: grid;
@@ -662,6 +679,8 @@ html[data-leaving="up"] main { animation: layer-leave-up var(--layer-duration) e
 /* ---------- 画面が狭いとき（--layout-break と同じ値） ---------- */
 @media (max-width: 900px) {
   .work__main { grid-template-columns: 1fr; }
+  .hero__facts { gap: var(--space-s); }
+  .hero__facts div { grid-template-columns: 1fr; gap: 0; }
   .site-header { padding: 0 var(--space-m); }
   .section { padding-left: var(--space-m); padding-right: var(--space-m); }
   .section.route { padding-left: calc(var(--space-m) + var(--route-gutter)); }
@@ -681,6 +700,7 @@ html[data-leaving="up"] main { animation: layer-leave-up var(--layer-duration) e
   .detail__row { grid-template-columns: minmax(0, 1fr); gap: var(--space-s); }
   .detail__media,
   .detail__text { grid-area: auto; }
+  .detail__header .detail__media { order: -1; }	/* 題名や開発環境の表より先に動画を見せる */
   .detail__section > .meta,
   .detail__groups { grid-template-columns: 1fr; }
   .panel { padding: var(--space-m); }

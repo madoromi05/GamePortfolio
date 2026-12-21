@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>madoromi | Game Programmer Portfolio</title>
-  <meta name="description" content="ゲームプログラマー志望のポートフォリオ。制作したゲーム、GitHub、AtCoder、ブログをまとめています。">
+  <meta name="description" content="C++・DirectX11・Unity でゲームを作る、ゲームプログラマー志望のポートフォリオ。制作したゲーム、GitHub、AtCoder、ブログをまとめています。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -25,7 +25,19 @@
     <div class="hero" data-stop="start">
       <span class="hero__lamp" data-lamp aria-hidden="true"></span>
       <h1 class="hero__title">ポートフォリオ</h1>
+      <dl class="hero__facts">
+        <div><dt>志望</dt><dd data-profile="role"></dd></div>
+        <div><dt>使用ツール、言語</dt><dd data-profile="tools"></dd></div>
+        <div><dt>得意なこと、もの</dt><dd data-profile="strengths"></dd></div>
+      </dl>
     </div>
+
+    <section class="panel" id="featured" aria-labelledby="featured-heading" data-stop>
+      <div class="panel__head">
+        <h2 class="panel__title" id="featured-heading">代表作</h2>
+      </div>
+      <div class="work-index" id="featured-works"></div>
+    </section>
 
     <a class="panel games-entry" href="games.html" data-stop data-layer="down">
       <div class="games-entry__thumbs" id="games-thumbs"></div>
@@ -66,11 +78,12 @@
   </footer>
 
   <!--
-    内容（data.js）と共通の道具（common.js）を先に読み、それを使って表示（home.js）を組み立てる。
+    内容（data.js）と共通の道具（common.js・parts.js）を先に読み、それを使って表示（home.js）を組み立てる。
     道の線と灯り（route-light.js）と階層の行き来（<head> の layer-move.js）は表示の中身を知らないので別に置く
   -->
   <script src="js/data.js"></script>
   <script src="js/common.js"></script>
+  <script src="js/parts.js"></script>
   <script src="js/home.js"></script>
   <script src="js/route-light.js"></script>
 </body>

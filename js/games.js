@@ -4,6 +4,15 @@
  * el() と renderProfile() は common.js、作品の紹介の部品は parts.js にある。
  */
 
+/* ---------- 代表作とその他の作品 ---------- */
+
+const FEATURED_LABEL = "代表作";
+const OTHER_LABEL = "その他の作品";
+
+function groupLabel(work) {
+  return work.featured ? FEATURED_LABEL : OTHER_LABEL;
+}
+
 /* ---------- 表紙 ---------- */
 
 function createCover(work) {
@@ -28,7 +37,8 @@ function createLinks(work) {
 function createHighlight(highlight) {
   return el("article", { class: "highlight" }, [
     el("h4", { text: highlight.heading }),
-    el("p", { text: highlight.body }),
+    highlight.body ? el("p", { text: highlight.body }) : null,
+    highlight.steps ? createMeta(highlight.steps) : null,
     highlight.list ? el("ul", { class: "highlight__list" }, highlight.list.map((item) => el("li", { text: item }))) : null,
     highlight.metrics ? createMetrics(highlight.metrics) : null,
   ]);
@@ -39,7 +49,7 @@ function createHighlight(highlight) {
 function createWorkSection(work, index) {
   const number = String(index + 1).padStart(2, "0");
   const info = el("div", { class: "work__info" }, [
-    el("p", { class: "work__number", text: `WORK ${number}` }),
+    el("p", { class: "work__number", text: `WORK ${number} / ${groupLabel(work)}` }),
     el("h3", { class: "work__title", text: work.title }),
     el("p", { class: "work__genre" }, [productionBadge(work.production), document.createTextNode(work.genre)]),
     el("p", { class: "work__summary", text: work.summary }),
@@ -49,7 +59,7 @@ function createWorkSection(work, index) {
 
   return el("section", { class: "work", id: work.id, "data-stop": "" }, [
     el("div", { class: "work__main" }, [
-      el("div", { class: "work__media" }, [createCover(work), createVideo(work)]),
+      el("div", { class: "work__media" }, [createVideo(work), createCover(work)]),
       info,
     ]),
     el("div", { class: "highlights" }, work.highlights.map(createHighlight)),
@@ -60,14 +70,11 @@ function createWorkSection(work, index) {
 
 /* ---------- 作品一覧（ファーストビューの目次） ---------- */
 
-function createIndexCard(work) {
-  return el("a", { class: "index-card", href: `#${work.id}` }, [
-    el("img", { src: work.cover, alt: "", loading: "lazy" }),
-    el("div", { class: "index-card__body" }, [
-      productionBadge(work.production),
-      el("strong", { text: work.title }),
-      el("span", { text: work.tags.join(" / ") }),
-    ]),
+function createIndexGroup(label) {
+  const works = WORKS.filter((work) => groupLabel(work) === label);
+  return el("div", {}, [
+    el("h2", { class: "work-groups__title", text: label }),
+    el("div", { class: "work-index" }, works.map((work) => createIndexCard(work, `#${work.id}`))),
   ]);
 }
 
@@ -75,7 +82,7 @@ function createIndexCard(work) {
 
 function render() {
   renderProfile(PROFILE);
-  document.getElementById("work-index").append(...WORKS.map(createIndexCard));
+  document.getElementById("work-index").append(...[FEATURED_LABEL, OTHER_LABEL].map(createIndexGroup));
   document.getElementById("work-list").append(...WORKS.map(createWorkSection));
 }
 

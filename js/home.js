@@ -2,7 +2,7 @@
  * ホーム：data/stats.json（GitHub Actions が週1回作る）を読んで、
  * AtCoder のレート・ブログの最新記事を表示する。
  * グラフは外部ライブラリを使わず、SVG を直接組み立てて描く。
- * el() / svgEl() / renderProfile() は common.js にある。
+ * el() / svgEl() / renderProfile() は common.js、作品のカードは parts.js にある。
  */
 
 const STATS_URL = "data/stats.json";
@@ -133,6 +133,17 @@ function renderBlog(blog) {
   );
 }
 
+/* ---------- 代表作 ---------- */
+
+function renderFeaturedWorks(works) {
+  const cards = works.filter((work) => work.featured).map((work) => {
+    const card = createIndexCard(work, work.detailUrl);
+    card.dataset.layer = "down";
+    return card;
+  });
+  document.getElementById("featured-works").append(...cards);
+}
+
 /* ---------- ゲーム一覧への入口 ---------- */
 
 function renderGamesEntry(works) {
@@ -152,6 +163,7 @@ async function loadStats() {
 
 async function render() {
   renderProfile(PROFILE);
+  renderFeaturedWorks(WORKS);
   renderGamesEntry(WORKS);
   try {
     const stats = await loadStats();

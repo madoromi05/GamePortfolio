@@ -1,5 +1,5 @@
 /*
- * 作品の紹介に使う部品。ゲーム一覧と作品ごとの詳細ページの両方で使う。
+ * 作品の紹介に使う部品。ホーム・ゲーム一覧・作品ごとの詳細ページで使う。
  * el() は common.js にある。
  */
 
@@ -8,6 +8,19 @@ const LIGHTBOX_MAX_SCALE = 2;	// 小さい画像を元の大きさの何倍ま�
 
 function productionBadge(production) {	// 個人制作とチーム制作は札の文字で見分ける。色を分けると、琥珀色のほかに意味の決まっていない色が増えるため
   return el("span", { class: "badge", text: production });
+}
+
+/* ---------- 作品のカード（表紙・題名・使った技術） ---------- */
+
+function createIndexCard(work, href) {
+  return el("a", { class: "index-card", href }, [
+    el("img", { src: work.cover, alt: "", loading: "lazy" }),
+    el("div", { class: "index-card__body" }, [
+      productionBadge(work.production),
+      el("strong", { text: work.title }),
+      el("span", { text: work.tags.join(" / ") }),
+    ]),
+  ]);
 }
 
 /* ---------- 動画（YouTube のプレーヤーをそのまま置く。再生ボタンも YouTube の物） ---------- */
@@ -27,7 +40,7 @@ function createVideo(work) {
   ]);
 }
 
-/* ---------- 開発環境と計測の表 ---------- */
+/* ---------- 開発環境・課題と結果・計測の表 ---------- */
 
 function createMeta(meta) {
   const list = el("dl", { class: "meta" });

@@ -45,12 +45,17 @@ function createRow(row) {
   return el("article", { class: "detail__row" }, [
     el("div", { class: "detail__text" }, [
       el("h3", { text: row.heading }),
-      el("p", { text: row.body }),
+      row.body ? el("p", { text: row.body }) : null,
+      row.steps ? createMeta(row.steps) : null,
       row.note ? el("p", { class: "work__note", text: `※ ${row.note}` }) : null,
       ...(row.subs ?? []).map(createSub),
     ]),
     el("div", { class: "detail__media" }, row.media.map(createFigure)),
   ]);
+}
+
+function createStory(story) {
+  return el("article", { class: "detail__story" }, [el("h3", { text: story.heading }), createMeta(story.steps)]);
 }
 
 function createGroups(groups) {
@@ -63,6 +68,7 @@ function createSection(work, section) {
   return el("section", { class: "detail__section", id: section.id, "aria-labelledby": `${section.id}-heading`, "data-stop": "" }, [
     el("h2", { class: "section__heading", id: `${section.id}-heading`, text: section.heading }),
     ...(section.rows ?? []).map(createRow),
+    ...(section.stories ?? []).map(createStory),
     section.showMetrics ? createMetrics(work.highlights.find((highlight) => highlight.metrics).metrics) : null,
     section.table ? createMeta(section.table) : null,
     section.groups ? createGroups(section.groups) : null,
